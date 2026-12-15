@@ -6,7 +6,7 @@ public class BallpointRefill implements InkSupply{
 
     private final Ink ink;
 
-    BallpointRefill(Ink ink) {
+    public BallpointRefill(Ink ink) {
         this.ink = ink;
     }
 

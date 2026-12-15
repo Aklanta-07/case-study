@@ -10,7 +10,7 @@ public class RetractableMechanism implements OpeningMechanism{
 
     private boolean open;
 
-    RetractableMechanism(Spring spring, Button button) {
+    public RetractableMechanism(Spring spring, Button button) {
         this.spring = spring;
         this.button = button;
     }

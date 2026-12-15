@@ -5,7 +5,7 @@ public class Barrel {
     private final String material;
     private final String color;
 
-    Barrel(String material, String color) {
+    public Barrel(String material, String color) {
         this.material = material;
         this.color = color;
     }

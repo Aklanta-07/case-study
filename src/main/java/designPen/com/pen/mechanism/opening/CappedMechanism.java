@@ -6,7 +6,7 @@ public class CappedMechanism implements OpeningMechanism{
 
     private final Cap cap;
 
-    CappedMechanism(Cap cap) {
+    public CappedMechanism(Cap cap) {
         this.cap = cap;
     }
 
