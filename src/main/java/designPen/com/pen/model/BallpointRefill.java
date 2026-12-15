@@ -1,5 +1,7 @@
 package designPen.com.pen.model;
 
+import designPen.com.pen.component.PenType;
+
 public class BallpointRefill implements InkSupply{
 
     private final Ink ink;
@@ -21,5 +23,10 @@ public class BallpointRefill implements InkSupply{
     @Override
     public void consume(double amount) {
         ink.consume(amount);
+    }
+
+    @Override
+    public PenType getPenType() {
+        return PenType.BALLPOINT;
     }
 }
