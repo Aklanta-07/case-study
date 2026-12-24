@@ -6,6 +6,7 @@ public class Board {
     private final Symbol[][] grid;
 
     public Board(int size) {
+
         if (size <= 0) {
             throw new IllegalArgumentException(
                     "Board size must be positive"
@@ -13,7 +14,7 @@ public class Board {
         }
 
         this.size = size;
-        grid = new Symbol[size][size];
+        this.grid = new Symbol[size][size];
     }
 
     public int getSize() {
@@ -21,13 +22,13 @@ public class Board {
     }
 
     public boolean isValidPosition(int row, int col) {
-        return row < 0 || row >= size
-                || col < 0 || col >= size;
+        return row >= 0 && row < size
+                && col >= 0 && col < size;
     }
 
     public boolean isCellEmpty(int row, int col) {
 
-        if (isValidPosition(row, col)) {
+        if (!isValidPosition(row, col)) {
             return false;
         }
 
@@ -35,15 +36,15 @@ public class Board {
     }
 
     public boolean placeSymbol(
-            int row, int col, Symbol symbol
-    ) {
+            int row, int col, Symbol symbol) {
+
         if (symbol == null) {
             throw new IllegalArgumentException(
-                    "Symbol can't be null"
+                    "Symbol cannot be null"
             );
         }
 
-        if (isValidPosition(row, col)) {
+        if (!isValidPosition(row, col)) {
             return false;
         }
 
@@ -52,12 +53,13 @@ public class Board {
         }
 
         grid[row][col] = symbol;
+
         return true;
     }
 
     public Symbol getCell(int row, int col) {
 
-        if (isValidPosition(row, col)) {
+        if (!isValidPosition(row, col)) {
             throw new IndexOutOfBoundsException(
                     "Invalid board position"
             );
@@ -69,6 +71,7 @@ public class Board {
     public boolean isFull() {
 
         for (int row = 0; row < size; row++) {
+
             for (int col = 0; col < size; col++) {
 
                 if (grid[row][col] == null) {
@@ -92,6 +95,7 @@ public class Board {
     public void display() {
 
         for (int row = 0; row < size; row++) {
+
             for (int col = 0; col < size; col++) {
 
                 Symbol symbol = grid[row][col];
@@ -114,5 +118,4 @@ public class Board {
             }
         }
     }
-
 }

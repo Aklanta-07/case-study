@@ -4,16 +4,21 @@ import designtictactoe.com.tictactoe.model.Board;
 import designtictactoe.com.tictactoe.model.Move;
 import designtictactoe.com.tictactoe.model.Symbol;
 
-public class StandardWinningStrategy implements WinningStrategy{
+public class StandardWinningStrategy
+        implements WinningStrategy {
 
     @Override
-    public boolean checkWinner(Board board, Move lastMove, Symbol symbol) {
+    public boolean checkWinner(
+            Board board,
+            Move lastMove,
+            Symbol symbol) {
 
         int row = lastMove.row();
         int col = lastMove.col();
+
         int size = board.getSize();
 
-        //Check horizontal row
+        // Check horizontal row
         boolean rowWin = true;
 
         for (int c = 0; c < size; c++) {
@@ -23,9 +28,11 @@ public class StandardWinningStrategy implements WinningStrategy{
             }
         }
 
-        if (rowWin) return true;
+        if (rowWin) {
+            return true;
+        }
 
-        //Check vertical col
+        // Check vertical column
         boolean colWin = true;
 
         for (int r = 0; r < size; r++) {
@@ -35,7 +42,9 @@ public class StandardWinningStrategy implements WinningStrategy{
             }
         }
 
-        if (colWin) return true;
+        if (colWin) {
+            return true;
+        }
 
         // Check main diagonal
         if (row == col) {
